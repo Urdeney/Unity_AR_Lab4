@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/AR_Lab4.unity
+    guid: 2a9146aff6b065c42bb2f7b1fce8ffaa
+  m_configObjects:
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 57580f93d36014a4586fa65e54073e1b,
+      type: 2}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: fb5eeab204fa63b4d9a6649344487c71,
+      type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 6454a8f8b6b564a408de0b748eb2aff0,
+      type: 2}
