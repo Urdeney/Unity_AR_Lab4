@@ -551,14 +551,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fcf2e3db5d470342b5fc809b9521a68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dogPrefab: {fileID: 8248031018425287066, guid: 7efcb4817852e487b9d403e51925e5a9,
-    type: 3}
   catPrefab: {fileID: 8248031018425287066, guid: 5227a478023560e49947d251230b602a,
     type: 3}
   trackedImageManager: {fileID: 0}
-  dogSound: {fileID: 8300000, guid: 0932ad64f97673e4cb324e27905898f6, type: 3}
-  catSound: {fileID: 8300000, guid: b7c025c622fa671438f6f6aa493891a1, type: 3}
-  soundVolume: 1
 --- !u!114 &1610075159
 MonoBehaviour:
   m_ObjectHideFlags: 0

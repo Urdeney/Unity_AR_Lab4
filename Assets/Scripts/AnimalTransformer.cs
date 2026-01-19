@@ -4,28 +4,16 @@ using UnityEngine.XR.ARFoundation;
 public class AnimalTransformer : MonoBehaviour
 {
     [Header("Игровые объекты")]
-    public GameObject dogPrefab;
     public GameObject catPrefab;
 
     [Header("AR менеджер")]
     public ARTrackedImageManager trackedImageManager;
 
-    [Header("Звуковые файлы")]
-    public AudioClip dogSound;
-    public AudioClip catSound;
-    public float soundVolume = 1.0f;
-
     private GameObject currentAnimal;
-    private bool isDog = true;
-    private AudioSource audioSource;
+   
 
     void Start()
     {
-        // AudioSource
-        audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.volume = soundVolume;
-
-        //AR Tracked Image Manager
         if (trackedImageManager == null)
         {
             trackedImageManager = FindObjectOfType<ARTrackedImageManager>();
@@ -122,73 +110,19 @@ public class AnimalTransformer : MonoBehaviour
             }
         }
     }
-
-    //TODO fix model not apearing
     void SpawnInitialAnimal(Transform imageTransform)
     {
         if (currentAnimal != null) return;
-        if (dogPrefab == null) return;
+        if (catPrefab == null) return;
 
-        currentAnimal = Instantiate(dogPrefab, imageTransform.position, imageTransform.rotation);
-        currentAnimal.transform.SetParent(imageTransform);
-        isDog = true;
+        currentAnimal = Instantiate(catPrefab, imageTransform.position, imageTransform.rotation, imageTransform);
+        //currentAnimal.transform.SetParent(imageTransform);
 
-        SetupCollider(currentAnimal);
-        PlayAnimalSound(true);
     }
 
     void TransformAnimal()
     {
-        if (currentAnimal == null) return;
-
-        Vector3 position = currentAnimal.transform.position;
-        Quaternion rotation = currentAnimal.transform.rotation;
-        Transform parent = currentAnimal.transform.parent;
-
-        Destroy(currentAnimal);
-
-        GameObject newAnimal;
-        if (isDog)
-        {
-            if (catPrefab == null) return;
-            newAnimal = Instantiate(catPrefab, position, rotation);
-            PlayAnimalSound(false);
-        }
-        else
-        {
-            newAnimal = Instantiate(dogPrefab, position, rotation);
-            PlayAnimalSound(true);
-        }
-
-        newAnimal.transform.SetParent(parent);
-        currentAnimal = newAnimal;
-        isDog = !isDog;
-
-        SetupCollider(currentAnimal);
+        currentAnimal.transform.Rotate(0f, 90f, 0f);
     }
 
-    void PlayAnimalSound(bool isDogSound)
-    {
-        if (audioSource == null) return;
-
-        AudioClip clipToPlay = isDogSound ? dogSound : catSound;
-
-        if (clipToPlay != null)
-        {
-            audioSource.PlayOneShot(clipToPlay);
-        }
-    }
-
-    void SetupCollider(GameObject animal)
-    {
-        Collider collider = animal.GetComponentInChildren<Collider>();
-
-        if (collider == null)
-        {
-            collider = animal.AddComponent<BoxCollider>();
-        }
-
-        collider.isTrigger = false;
-        animal.tag = "Animal";
-    }
 }
