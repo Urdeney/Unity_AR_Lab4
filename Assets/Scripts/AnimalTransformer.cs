@@ -1,5 +1,7 @@
-﻿using Unity.VisualScripting;
+﻿using System;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
 
 public class AnimalTransformer : MonoBehaviour
@@ -10,10 +12,17 @@ public class AnimalTransformer : MonoBehaviour
     [Header("AR менеджер")]
     public ARTrackedImageManager trackedImageManager;
 
+    private float rotationSpeed = 90f;
+    private Vector3 rotationAxis = Vector3.up;
+    private Space rotationSpace = Space.World;
+
+    private bool isRotating = false;
+
     private GameObject currentAnimal;
 
     void Start()
     {
+
         if (trackedImageManager == null)
         {
             trackedImageManager = FindObjectOfType<ARTrackedImageManager>();
@@ -35,6 +44,8 @@ public class AnimalTransformer : MonoBehaviour
 
     void Update()
     {
+        AnimalRotate();
+
         if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
         {
             HandleTouch(Input.GetTouch(0).position);
@@ -74,14 +85,14 @@ public class AnimalTransformer : MonoBehaviour
 
             if (hitAnimal)
             {
-                TransformAnimal();
+                isRotating = !isRotating;
             }
         }
     }
 
     void OnTrackedImagesChanged(ARTrackedImagesChangedEventArgs eventArgs)
     {
-        Debug.Log("Images changed in function" + eventArgs);
+       //Debug.Log("Images changed in function" + eventArgs);
         foreach (var trackedImage in eventArgs.added)
         {
             if (trackedImage.referenceImage.name == "Similio_cat" && currentAnimal == null)
@@ -119,9 +130,13 @@ public class AnimalTransformer : MonoBehaviour
 
     }
 
-    void TransformAnimal()
+    void AnimalRotate()
     {
-        currentAnimal.transform.Rotate(0f, 90f, 0f);
+        Debug.Log("IS ROTATING " + isRotating);
+        if (isRotating) {
+            float rotationAmount = rotationSpeed * Time.deltaTime * 5;
+            currentAnimal.transform.Rotate(rotationAxis * rotationAmount, rotationSpace);
+        }
     }
 
 }
