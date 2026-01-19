@@ -551,7 +551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fcf2e3db5d470342b5fc809b9521a68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  catPrefab: {fileID: 8248031018425287066, guid: 5227a478023560e49947d251230b602a,
+  catPrefab: {fileID: 634791810765357540, guid: 452b10600f0a703478db2d190c1a8563,
     type: 3}
   trackedImageManager: {fileID: 0}
 --- !u!114 &1610075159

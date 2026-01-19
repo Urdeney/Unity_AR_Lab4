@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 
 public class AnimalTransformer : MonoBehaviour
@@ -10,7 +11,6 @@ public class AnimalTransformer : MonoBehaviour
     public ARTrackedImageManager trackedImageManager;
 
     private GameObject currentAnimal;
-   
 
     void Start()
     {
@@ -116,7 +116,6 @@ public class AnimalTransformer : MonoBehaviour
         if (catPrefab == null) return;
 
         currentAnimal = Instantiate(catPrefab, imageTransform.position, imageTransform.rotation, imageTransform);
-        //currentAnimal.transform.SetParent(imageTransform);
 
     }
 
