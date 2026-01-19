@@ -93,6 +93,7 @@ public class AnimalTransformer : MonoBehaviour
 
     void OnTrackedImagesChanged(ARTrackedImagesChangedEventArgs eventArgs)
     {
+        Debug.Log("Images changed in function" + eventArgs);
         foreach (var trackedImage in eventArgs.added)
         {
             if (trackedImage.referenceImage.name == "Similio_cat" && currentAnimal == null)
@@ -106,7 +107,7 @@ public class AnimalTransformer : MonoBehaviour
             if (trackedImage.trackingState == UnityEngine.XR.ARSubsystems.TrackingState.Tracking)
             {
                 if (currentAnimal == null && trackedImage.referenceImage.name == "Similio_cat")
-                {
+                {                    
                     SpawnInitialAnimal(trackedImage.transform);
                 }
             }
@@ -122,6 +123,7 @@ public class AnimalTransformer : MonoBehaviour
         }
     }
 
+    //TODO fix model not apearing
     void SpawnInitialAnimal(Transform imageTransform)
     {
         if (currentAnimal != null) return;
